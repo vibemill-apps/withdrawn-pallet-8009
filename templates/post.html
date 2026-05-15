@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-container">
+    <h1>Post a New Carbon Credit Listing</h1>
+    <form method="POST" action="{{ url_for('post') }}" class="post-form">
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" required placeholder="e.g., Bike commute credits - 2 weeks">
+        </div>
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" required placeholder="Describe your commute, how credits were earned, etc."></textarea>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                    {% for cat in categories %}
+                        <option value="{{ cat }}">{{ cat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="credits">Credits (price)</label>
+                <input type="number" id="credits" name="credits" min="1" required placeholder="e.g., 10">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="location">Location (campus area)</label>
+            <input type="text" id="location" name="location" required placeholder="e.g., North Dorm, Student Union">
+        </div>
+        <div class="form-group">
+            <label for="image_url">Image URL (optional)</label>
+            <input type="url" id="image_url" name="image_url" placeholder="https://example.com/photo.jpg">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Post Listing</button>
+    </form>
+</div>
+{% endblock %}

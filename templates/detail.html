@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="detail-container">
+    <a href="{{ url_for('index') }}" class="back-link">← Back to listings</a>
+    <div class="detail-card">
+        <div class="detail-image">
+            {% if item.image_url %}
+                <img src="{{ item.image_url }}" alt="{{ item.title }}">
+            {% else %}
+                <div class="placeholder-img-large">🌿</div>
+            {% endif %}
+        </div>
+        <div class="detail-info">
+            <span class="detail-category">{{ item.category }}</span>
+            <h2>{{ item.title }}</h2>
+            <p class="detail-description">{{ item.description }}</p>
+            <div class="detail-meta">
+                <span>📍 {{ item.location }}</span>
+                <span>👤 Seller: {{ item.seller.username }}</span>
+                <span>📅 Posted: {{ item.created_at.strftime('%b %d, %Y') }}</span>
+                <span>⚡ Price: <strong>{{ item.credits }} credits</strong></span>
+                {% if item.is_sold %}
+                    <span class="sold-badge">SOLD</span>
+                {% endif %}
+            </div>
+            <div class="detail-actions">
+                {% if user %}
+                    {% if not item.is_sold %}
+                        <form action="{{ url_for('interest', item_id=item.id) }}" method="POST" style="display:inline;">
+                            <button type="submit" class="btn btn-primary" {% if already_interested %}disabled{% endif %}>
+                                {% if already_interested %}✅ Interested Already{% else %}🤝 I'm Interested{% endif %}
+                            </button>
+                        </form>
+                        {% if item.seller.username == session.username %}
+                            <form action="{{ url_for('mark_sold', item_id=item.id) }}" method="POST" style="display:inline;">
+                                <button type="submit" class="btn btn-secondary">✔ Mark as Sold</button>
+                            </form>
+                        {% endif %}
+                    {% else %}
+                        <p class="sold-message">This listing has been sold.</p>
+                    {% endif %}
+                {% else %}
+                    <p><a href="{{ url_for('login') }}">Log in</a> to express interest or sell.</p>
+                {% endif %}
+            </div>
+            {% if item.interests %}
+                <div class="interest-list">
+                    <h4>Interested users ({{ item.interests|length }})</h4>
+                    <ul>
+                        {% for interest in item.interests %}
+                            <li>{{ interest.user.username }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+<!-- nudge -->
